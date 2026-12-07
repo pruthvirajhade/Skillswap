@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B12" />
+  <meta
+    name="description"
+    content="SkillSwap Student Dashboard. View your saved profile, skills, smart matches, incoming and outgoing swap requests, and accepted swaps."
+  />
+  <title>Student Dashboard — SkillSwap</title>
+
+  <!-- Modern Startup Typography with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Dark Theme Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <!-- ========================
+       Top Navigation Bar
+       ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="SkillSwap Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3l4 4-4 4" />
+            <path d="M20 7H4" />
+            <path d="M8 21l-4-4 4-4" />
+            <path d="M4 17h16" />
+          </svg>
+        </span>
+        <span class="brand-name">Skill<span>Swap</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="index.html#skills" class="nav-link">Popular Skills</a>
+        <a href="discover.html" class="nav-link">Discover</a>
+        <a href="matches.html" class="nav-link">Matches</a>
+        <a href="dashboard.html" class="nav-link nav-link-active" aria-current="page">Dashboard</a>
+        <a href="register.html" class="nav-link">Register</a>
+        <a href="index.html#get-started" class="btn btn-primary nav-cta">Get Started</a>
+      </nav>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="hero-bg-glow" aria-hidden="true"></div>
+
+    <div class="container dashboard-layout">
+      <!-- Mobile Sidebar Toggle Bar -->
+      <div class="mobile-sidebar-bar">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm sidebar-toggle-btn"
+          id="sidebar-toggle"
+          aria-expanded="false"
+          aria-controls="dashboard-sidebar"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          Dashboard Menu
+        </button>
+        <span class="mobile-storage-pill">localStorage Mode</span>
+      </div>
+
+      <!-- ========================
+           Sidebar Navigation Menu
+           ======================== -->
+      <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+        <div class="sidebar-header">
+          <span class="sidebar-label">Student Workspace</span>
+          <p class="sidebar-student-tag" id="sidebar-student-tag">Guest Mode</p>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+          <a href="#overview" class="sidebar-link active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" />
+              <rect x="14" y="3" width="7" height="5" />
+              <rect x="14" y="12" width="7" height="9" />
+              <rect x="3" y="16" width="7" height="5" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="#my-profile" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>My Profile</span>
+          </a>
+
+          <a href="#my-skills" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>My Skills</span>
+          </a>
+
+          <a href="discover.html" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <span>Find Students</span>
+          </a>
+
+          <a href="matches.html" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3l4 4-4 4" />
+              <path d="M20 7H4" />
+              <path d="M8 21l-4-4 4-4" />
+              <path d="M4 17h16" />
+            </svg>
+            <span>My Matches</span>
+            <span class="sidebar-count" id="sidebar-matches-count">0</span>
+          </a>
+
+          <a href="#incoming-requests-panel" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+              <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+            </svg>
+            <span>Incoming Requests</span>
+            <span class="sidebar-count" id="sidebar-incoming-count">0</span>
+          </a>
+
+          <a href="#sent-requests-panel" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            <span>Sent Requests</span>
+            <span class="sidebar-count" id="sidebar-sent-count">0</span>
+          </a>
+
+          <a href="#accepted-swaps-panel" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <span>Accepted Swaps</span>
+            <span class="sidebar-count" id="sidebar-accepted-count">0</span>
+          </a>
+
+          <a href="#settings-panel" class="sidebar-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- ========================
+           Main Dashboard Workspace
+           ======================== -->
+      <div class="dashboard-main">
+        <!-- Global Feedback Banner -->
+        <div
+          class="alert-banner alert-success"
+          id="dashboard-feedback"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span class="alert-icon" aria-hidden="true">&#10003;</span>
+          <div>
+            <strong id="dashboard-feedback-title"></strong>
+            <p id="dashboard-feedback-text"></p>
+          </div>
+        </div>
+
+        <!-- 1. Welcome & Quick Actions Section -->
+        <section class="dash-welcome-card" id="overview">
+          <div class="dash-welcome-top">
+            <div>
+              <span class="live-pill" id="welcome-status-pill">Student Dashboard</span>
+              <h1 id="welcome-heading">Welcome to SkillSwap!</h1>
+              <p class="dash-welcome-sub" id="welcome-subheading"></p>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="dash-quick-actions" aria-label="Quick Actions">
+              <a href="discover.html" class="btn btn-primary btn-sm">Find Students</a>
+              <a href="matches.html" class="btn btn-secondary btn-sm">View Matches</a>
+              <a href="register.html" class="btn btn-secondary btn-sm" id="quick-profile-btn">
+                Edit Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Empty State Callout (shown when no profile exists) -->
+          <div class="dash-empty-callout" id="welcome-empty-callout" hidden>
+            <p>
+              No student profile is currently saved in <code>localStorage</code>. Create
+              your profile to unlock personalized stats, skill tags, and real-time demo
+              match counts.
+            </p>
+            <a href="register.html" class="btn btn-primary btn-sm">
+              Create Student Profile &rarr;
+            </a>
+          </div>
+        </section>
+
+        <!-- 2. Statistics Cards -->
+        <section class="stats-grid" aria-label="Dashboard Statistics">
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Total Skills</span>
+              <span class="stat-icon icon-indigo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </span>
+            </div>
+            <strong class="stat-value" id="stat-total-skills">0</strong>
+            <p class="stat-note" id="stat-skills-sub">No profile saved yet</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Total Matches</span>
+              <span class="stat-icon icon-emerald" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3l4 4-4 4" />
+                  <path d="M20 7H4" />
+                  <path d="M8 21l-4-4 4-4" />
+                  <path d="M4 17h16" />
+                </svg>
+              </span>
+            </div>
+            <strong class="stat-value" id="stat-total-matches">0</strong>
+            <p class="stat-note" id="stat-matches-sub">Register to find matches</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Incoming Requests</span>
+              <span class="stat-icon icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                </svg>
+              </span>
+            </div>
+            <strong class="stat-value" id="stat-incoming-requests">0</strong>
+            <p class="stat-note" id="stat-incoming-sub">No incoming requests saved</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Accepted Swaps</span>
+              <span class="stat-icon icon-emerald" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+            </div>
+            <strong class="stat-value" id="stat-accepted-swaps">0</strong>
+            <p class="stat-note" id="stat-accepted-sub">0 accepted swaps</p>
+          </article>
+        </section>
+
+        <!-- 3. My Profile Card & 4. My Skills Section -->
+        <section class="dash-two-col">
+          <!-- My Profile -->
+          <div class="dash-card" id="my-profile">
+            <div class="dash-card-header">
+              <h2>My Profile</h2>
+              <a href="register.html" class="dash-inline-link" id="profile-section-link">
+                Edit Profile &rarr;
+              </a>
+            </div>
+
+            <div class="dash-empty-box" id="dash-profile-empty" hidden>
+              <p>You haven’t created a student profile yet.</p>
+              <a href="register.html" class="btn btn-primary btn-sm">Create Profile</a>
+            </div>
+
+            <div id="dash-profile-details" hidden>
+              <div class="profile-identity">
+                <div class="avatar avatar-indigo profile-avatar" id="dash-avatar" aria-hidden="true">
+                  SS
+                </div>
+                <div>
+                  <h3 id="dash-name"></h3>
+                  <p class="profile-subline" id="dash-academic"></p>
+                  <p class="profile-college" id="dash-college"></p>
+                </div>
+              </div>
+
+              <div class="dash-info-grid">
+                <div class="dash-info-item">
+                  <span class="meta-label">Email Address</span>
+                  <span class="meta-value" id="dash-email"></span>
+                </div>
+                <div class="dash-info-item">
+                  <span class="meta-label">Available Days</span>
+                  <div class="profile-tags" id="dash-days"></div>
+                </div>
+                <div class="dash-info-item">
+                  <span class="meta-label">Preferred Time Slots</span>
+                  <div class="profile-tags" id="dash-times"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Skills -->
+          <div class="dash-card" id="my-skills">
+            <div class="dash-card-header">
+              <h2>My Skills</h2>
+              <a href="register.html" class="dash-inline-link">Update Skills &rarr;</a>
+            </div>
+
+            <div class="dash-empty-box" id="dash-skills-empty" hidden>
+              <p>Add the skills you can teach and want to learn to populate this panel.</p>
+              <a href="register.html" class="btn btn-secondary btn-sm">Add Skills</a>
+            </div>
+
+            <div id="dash-skills-details" hidden>
+              <div class="dash-skill-block">
+                <h3>Skills I Can Teach</h3>
+                <div class="profile-tags" id="dash-teach-skills"></div>
+              </div>
+
+              <div class="dash-skill-block">
+                <h3>Skills I Want To Learn</h3>
+                <div class="profile-tags" id="dash-learn-skills"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Recent Activity Section -->
+        <section class="dash-card" id="recent-activity">
+          <div class="dash-card-header">
+            <div>
+              <h2>Recent Activity</h2>
+              <p class="dash-card-sub">
+                Live summary from your saved profile, demo match scores, and local swap requests.
+              </p>
+            </div>
+          </div>
+
+          <div class="activity-grid">
+            <div class="activity-col">
+              <h3>Recent Match Suggestions</h3>
+              <div class="activity-list" id="recent-matches-list"></div>
+            </div>
+
+            <div class="activity-col">
+              <h3>Recent Swap Requests</h3>
+              <div class="activity-list" id="recent-requests-list"></div>
+            </div>
+
+            <div class="activity-col">
+              <h3>Accepted Requests</h3>
+              <div class="activity-list" id="recent-accepted-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Incoming & Sent Requests Panels -->
+        <section class="dash-two-col">
+          <div class="dash-card" id="incoming-requests-panel">
+            <div class="dash-card-header">
+              <div>
+                <h2>Incoming Requests</h2>
+                <p class="dash-card-sub">Demo requests saved in <code>localStorage</code>.</p>
+              </div>
+              <a href="discover.html#incoming-requests" class="dash-inline-link">
+                Open Discover &rarr;
+              </a>
+            </div>
+            <div class="requests-list" id="dash-incoming-list"></div>
+          </div>
+
+          <div class="dash-card" id="sent-requests-panel">
+            <div class="dash-card-header">
+              <div>
+                <h2>Sent Requests</h2>
+                <p class="dash-card-sub">Outgoing swap requests saved locally.</p>
+              </div>
+              <a href="discover.html#outgoing-requests" class="dash-inline-link">
+                Manage All &rarr;
+              </a>
+            </div>
+            <div class="requests-list" id="dash-sent-list"></div>
+          </div>
+        </section>
+
+        <!-- 7. Accepted Swaps & Settings -->
+        <section class="dash-two-col">
+          <div class="dash-card" id="accepted-swaps-panel">
+            <div class="dash-card-header">
+              <div>
+                <h2>Accepted Swaps</h2>
+                <p class="dash-card-sub">All confirmed skill swap pairs from localStorage.</p>
+              </div>
+            </div>
+            <div class="requests-list" id="dash-accepted-list"></div>
+          </div>
+
+          <div class="dash-card" id="settings-panel">
+            <div class="dash-card-header">
+              <div>
+                <h2>Settings &amp; Local Storage</h2>
+                <p class="dash-card-sub">
+                  Manage your browser data. Multi-device sync requires a backend like Firebase.
+                </p>
+              </div>
+            </div>
+
+            <div class="settings-list">
+              <div class="setting-row">
+                <div>
+                  <strong>Student Profile Storage</strong>
+                  <span id="setting-profile-status">Checking...</span>
+                </div>
+                <a href="register.html" class="btn btn-secondary btn-sm">Edit</a>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Swap Requests Storage</strong>
+                  <span id="setting-requests-status">Checking...</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  id="clear-requests-btn"
+                >
+                  Clear Requests
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Reset All Local Data</strong>
+                  <span>Removes saved profile and all local swap requests</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-danger-ghost btn-sm"
+                  id="reset-all-data-btn"
+                >
+                  Clear All
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================
+       Reset All Data Confirmation Modal
+       ======================== -->
+  <div
+    class="modal-overlay"
+    id="confirm-reset-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-reset-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="demo-pill">Confirm Action</span>
+          <h2 id="confirm-reset-title">Reset All Local Data?</h2>
+        </div>
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="close-reset-modal-btn"
+          aria-label="Close confirmation popup"
+        >
+          &times;
+        </button>
+      </div>
+
+      <p class="modal-explanation">
+        This will permanently remove your saved student profile and all local
+        incoming/outgoing swap requests from <code>localStorage</code> in this browser.
+      </p>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancel-reset-btn">
+          Cancel
+        </button>
+        <button type="button" class="btn btn-danger-ghost" id="confirm-reset-btn">
+          Yes, Reset All Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       Footer
+       ======================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3l4 4-4 4" />
+              <path d="M20 7H4" />
+              <path d="M8 21l-4-4 4-4" />
+              <path d="M4 17h16" />
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span>Swap</span></span>
+        </a>
+        <p class="footer-tagline">Learn a skill. Teach a skill. Grow together.</p>
+        <p class="footer-desc">
+          A student-first community making peer learning accessible, friendly,
+          and free across college campuses.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#skills">Popular Skills</a></li>
+          <li><a href="index.html#get-started">Get Started</a></li>
+          <li><a href="index.html#community">Campus Stories</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Student Workspace</h3>
+        <ul>
+          <li><a href="dashboard.html">Student Dashboard</a></li>
+          <li><a href="discover.html">Discover Students</a></li>
+          <li><a href="matches.html">Smart Skill Matches</a></li>
+          <li><a href="register.html">Student Registration</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Dashboard Sections</h3>
+        <ul>
+          <li><a href="#my-profile">My Profile</a></li>
+          <li><a href="#my-skills">My Skills</a></li>
+          <li><a href="#incoming-requests-panel">Incoming Requests</a></li>
+          <li><a href="#top">Back to Top &uarr;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> SkillSwap. Built for college learners everywhere.</p>
+      <p>Student Dashboard &bull; localStorage Powered</p>
+    </div>
+  </footer>
+
+  <!-- External JavaScript -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

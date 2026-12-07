@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B12" />
+  <meta
+    name="description"
+    content="Create your SkillSwap student profile. Share the skills you can teach, pick skills you want to learn, and set your campus availability."
+  />
+  <title>Student Registration &amp; Profile — SkillSwap</title>
+
+  <!-- Modern Startup Typography with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Dark Theme Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <!-- ========================
+       Navigation Bar
+       ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="SkillSwap Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3l4 4-4 4" />
+            <path d="M20 7H4" />
+            <path d="M8 21l-4-4 4-4" />
+            <path d="M4 17h16" />
+          </svg>
+        </span>
+        <span class="brand-name">Skill<span>Swap</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="index.html#skills" class="nav-link">Popular Skills</a>
+        <a href="index.html#community" class="nav-link">Community</a>
+        <a href="discover.html" class="nav-link">Discover</a>
+        <a href="matches.html" class="nav-link">Matches</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="register.html" class="nav-link nav-link-active" aria-current="page">Register</a>
+        <a href="index.html#get-started" class="btn btn-primary nav-cta">Get Started</a>
+      </nav>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================
+         Registration Page Header
+         ======================== -->
+    <section class="page-hero">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-hero-content">
+          <a href="index.html" class="back-link">&larr; Back to SkillSwap Home</a>
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Student Profile Setup
+          </div>
+          <h1 class="section-title page-hero-title">
+            Create Your <span class="gradient-text">SkillSwap</span> Profile
+          </h1>
+          <p class="section-subtitle">
+            Tell fellow students what you study, what skills you can teach, what you
+            want to learn, and when you are free on campus. Your profile is saved
+            locally in your browser.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         Registration Form & Saved Profile Section
+         ======================== -->
+    <section class="section registration-section">
+      <div class="container registration-grid">
+        <!-- Left: Student Registration Form Card -->
+        <div class="reg-form-card">
+          <div class="card-heading">
+            <h2>Student Registration</h2>
+            <p>All fields marked with <span class="required-star">*</span> are required.</p>
+          </div>
+
+          <!-- Success Alert Banner -->
+          <div
+            class="alert-banner alert-success"
+            id="reg-success-banner"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <span class="alert-icon" aria-hidden="true">&#10003;</span>
+            <div>
+              <strong>Profile Saved Successfully!</strong>
+              <p id="reg-success-text">
+                Your SkillSwap student profile has been registered and saved locally.
+              </p>
+            </div>
+          </div>
+
+          <!-- Form Summary Error Banner -->
+          <div
+            class="alert-banner alert-error"
+            id="reg-error-banner"
+            role="alert"
+            hidden
+          ></div>
+
+          <form id="registration-form" novalidate>
+            <!-- Basic Student Details -->
+            <div class="form-section-label">1. Student Details</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-full-name">
+                  Full Name <span class="required-star">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="reg-full-name"
+                  name="fullName"
+                  placeholder="e.g., Priya Sharma"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="error-full-name" hidden></span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-email">
+                  Email Address <span class="required-star">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="reg-email"
+                  name="email"
+                  placeholder="e.g., priya@campus.edu"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field-error" id="error-email" hidden></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-college">
+                  College Name <span class="required-star">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="reg-college"
+                  name="college"
+                  placeholder="e.g., State Institute of Technology"
+                  required
+                />
+                <span class="field-error" id="error-college" hidden></span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-department">
+                  Department <span class="required-star">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="reg-department"
+                  name="department"
+                  placeholder="e.g., Computer Science"
+                  required
+                />
+                <span class="field-error" id="error-department" hidden></span>
+              </div>
+            </div>
+
+            <div class="form-group form-group-spaced">
+              <label for="reg-year">
+                Year of Study <span class="required-star">*</span>
+              </label>
+              <select id="reg-year" name="yearOfStudy" required>
+                <option value="">Select your year of study...</option>
+                <option value="1st Year (Freshman)">1st Year (Freshman)</option>
+                <option value="2nd Year (Sophomore)">2nd Year (Sophomore)</option>
+                <option value="3rd Year (Junior)">3rd Year (Junior)</option>
+                <option value="4th Year (Senior)">4th Year (Senior)</option>
+                <option value="Graduate / Masters">Graduate / Masters</option>
+                <option value="PhD / Doctoral">PhD / Doctoral</option>
+              </select>
+              <span class="field-error" id="error-year" hidden></span>
+            </div>
+
+            <!-- Multi-Select: Skills I Can Teach -->
+            <div class="form-section-label">2. Skills Selection (Multiple Allowed)</div>
+
+            <div class="form-group form-group-spaced" id="teach-group">
+              <div class="group-header-row">
+                <label>
+                  Skills I Can Teach <span class="required-star">*</span>
+                </label>
+                <span class="selection-count" id="teach-count">0 selected</span>
+              </div>
+              <p class="field-hint">Select one or more skills, or add your own below.</p>
+
+              <div
+                class="chip-grid"
+                id="teach-skills-grid"
+                role="group"
+                aria-label="Skills I Can Teach"
+              ></div>
+
+              <div class="custom-skill-row">
+                <input
+                  type="text"
+                  id="custom-teach-input"
+                  placeholder="Add another skill to teach (e.g., React, Photography)..."
+                  aria-label="Add custom skill you can teach"
+                />
+                <button type="button" class="btn btn-secondary btn-sm" id="add-teach-btn">
+                  + Add Skill
+                </button>
+              </div>
+              <span class="field-error" id="error-teach" hidden></span>
+            </div>
+
+            <!-- Multi-Select: Skills I Want To Learn -->
+            <div class="form-group form-group-spaced" id="learn-group">
+              <div class="group-header-row">
+                <label>
+                  Skills I Want To Learn <span class="required-star">*</span>
+                </label>
+                <span class="selection-count" id="learn-count">0 selected</span>
+              </div>
+              <p class="field-hint">Choose all skills you would like to learn from peers.</p>
+
+              <div
+                class="chip-grid"
+                id="learn-skills-grid"
+                role="group"
+                aria-label="Skills I Want To Learn"
+              ></div>
+
+              <div class="custom-skill-row">
+                <input
+                  type="text"
+                  id="custom-learn-input"
+                  placeholder="Add another skill to learn (e.g., Blender, French)..."
+                  aria-label="Add custom skill you want to learn"
+                />
+                <button type="button" class="btn btn-secondary btn-sm" id="add-learn-btn">
+                  + Add Skill
+                </button>
+              </div>
+              <span class="field-error" id="error-learn" hidden></span>
+            </div>
+
+            <!-- Multi-Select: Available Days and Times -->
+            <div class="form-section-label">3. Campus Availability</div>
+
+            <div class="form-group form-group-spaced" id="days-group">
+              <div class="group-header-row">
+                <label>
+                  Available Days <span class="required-star">*</span>
+                </label>
+                <span class="selection-count" id="days-count">0 selected</span>
+              </div>
+              <div
+                class="chip-grid chip-grid-compact"
+                id="available-days-grid"
+                role="group"
+                aria-label="Available Days"
+              ></div>
+              <span class="field-error" id="error-days" hidden></span>
+            </div>
+
+            <div class="form-group form-group-spaced" id="times-group">
+              <div class="group-header-row">
+                <label>
+                  Preferred Time Slots <span class="required-star">*</span>
+                </label>
+                <span class="selection-count" id="times-count">0 selected</span>
+              </div>
+              <div
+                class="chip-grid"
+                id="available-times-grid"
+                role="group"
+                aria-label="Preferred Time Slots"
+              ></div>
+              <span class="field-error" id="error-times" hidden></span>
+            </div>
+
+            <div class="reg-submit-row">
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-reg-btn">
+                Save Student Profile
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Saved Profile Preview Card -->
+        <aside class="profile-sidebar" aria-label="Saved Student Profile">
+          <div class="profile-card" id="profile-card">
+            <!-- Empty State before first registration -->
+            <div class="profile-empty" id="profile-empty-state">
+              <div class="profile-empty-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <h3>No Profile Saved Yet</h3>
+              <p>
+                Fill out the registration form to create your student card. It will
+                persist in <code>localStorage</code> even if you refresh the page.
+              </p>
+            </div>
+
+            <!-- Populated Profile View -->
+            <div class="profile-populated" id="profile-populated-state" hidden>
+              <div class="profile-card-top">
+                <span class="live-pill">Saved Profile</span>
+                <span class="profile-updated" id="profile-updated-at"></span>
+              </div>
+
+              <div class="profile-identity">
+                <div class="avatar avatar-indigo profile-avatar" id="profile-avatar" aria-hidden="true">
+                  PS
+                </div>
+                <div>
+                  <h3 id="profile-display-name"></h3>
+                  <p class="profile-subline" id="profile-display-academic"></p>
+                  <p class="profile-college" id="profile-display-college"></p>
+                </div>
+              </div>
+
+              <div class="profile-meta-row">
+                <span class="meta-label">Campus Email</span>
+                <span class="meta-value" id="profile-display-email"></span>
+              </div>
+
+              <div class="profile-block">
+                <h4>Skills I Can Teach</h4>
+                <div class="profile-tags" id="profile-teach-tags"></div>
+              </div>
+
+              <div class="profile-block">
+                <h4>Skills I Want To Learn</h4>
+                <div class="profile-tags" id="profile-learn-tags"></div>
+              </div>
+
+              <div class="profile-block">
+                <h4>Available Days &amp; Times</h4>
+                <div class="profile-availability">
+                  <div class="profile-tags" id="profile-day-tags"></div>
+                  <div class="profile-tags" id="profile-time-tags"></div>
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <a href="matches.html" class="btn btn-primary btn-sm">
+                  View Smart Matches &rarr;
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" id="edit-profile-btn">
+                  Edit Profile
+                </button>
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="clear-profile-btn">
+                  Clear Saved Profile
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       Footer
+       ======================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3l4 4-4 4" />
+              <path d="M20 7H4" />
+              <path d="M8 21l-4-4 4-4" />
+              <path d="M4 17h16" />
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span>Swap</span></span>
+        </a>
+        <p class="footer-tagline">Learn a skill. Teach a skill. Grow together.</p>
+        <p class="footer-desc">
+          A student-first community making peer learning accessible, friendly,
+          and free across college campuses.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#skills">Popular Skills</a></li>
+          <li><a href="index.html#get-started">Get Started</a></li>
+          <li><a href="index.html#community">Campus Stories</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Profile &amp; Swaps</h3>
+        <ul>
+          <li><a href="dashboard.html">Student Dashboard</a></li>
+          <li><a href="discover.html">Discover Students</a></li>
+          <li><a href="matches.html">Smart Skill Matches</a></li>
+          <li><a href="register.html">Student Registration</a></li>
+          <li><a href="index.html#skills">Browse Campus Skills</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Homepage</a></li>
+          <li><a href="#top">Back to Top &uarr;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> SkillSwap. Built for college learners everywhere.</p>
+      <p>Peer-to-Peer Learning &bull; Free Forever</p>
+    </div>
+  </footer>
+
+  <!-- External JavaScript for Registration & Profile -->
+  <script src="js/register.js"></script>
+</body>
+</html>
